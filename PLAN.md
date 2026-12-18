@@ -102,7 +102,7 @@ Each phase ends with an orchestrator review (code read + tests run) before the n
 | 2 | Agent B | `features.py` + **leakage test** (changing any value at/after midnight of day D must not change features for day D) | tests pass |
 | 3a | Agent C ∥ | forecasting: baselines, XGBoost, metrics, plots, MLflow, register `load_forecaster@champion` | XGBoost beats both baselines on test WAPE; run visible in MLflow |
 | 3b | Agent D ∥ | anomaly: `daily_profiles.sql`, profiles, injection, Isolation Forest, eval, MLflow, register `anomaly_detector@champion` | per-type precision/recall logged |
-| 4 | Agent E | FastAPI: `GET /health`, `GET /households`, `GET /forecast/{household_id}?date=YYYY-MM-DD` (48 preds + baseline + actuals if known), `POST /anomaly/score` (48 readings → score, flag, top features); tests with TestClient | `uvicorn` serves; tests pass |
+| 4 | Agent E | FastAPI: `GET /health`, `GET /households`, `GET /forecast/{household_id}?date=YYYY-MM-DD` (48 preds + baseline + actuals if known), `POST /anomaly/score` (household_id + 48 readings → score, flag); tests with TestClient | `uvicorn` serves; tests pass |
 | 5 | Opus | EDA notebook plots, README with results table + learnings, final review, commit | — |
 
 Phases 3a and 3b run in parallel.
