@@ -12,7 +12,7 @@ and a FastAPI prediction service.
 
 | Topic | Decision |
 |---|---|
-| Data | Kaggle `jeanmidev/smart-meters-in-london`, half-hourly blocks `0–4` (~250 households, ~350 MB raw) + `weather_hourly_darksky.csv`, `uk_bank_holidays.csv`, `informations_households.csv` |
+| Data | Kaggle `jeanmidev/smart-meters-in-london`, half-hourly blocks `5, 25, 50, 65, 85, 100` (300 households, 100 per ACORN group, ~410 MB raw) + `weather_hourly_darksky.csv`, `uk_bank_holidays.csv`, `informations_households.csv` |
 | SQL | Cleaning + aggregation written as **DuckDB SQL** files in `sql/` (covers the JD's SQL requirement) |
 | Forecast task | **Day-ahead**: at midnight, predict the 48 half-hours of the next day |
 | Leakage rule | Every lag/rolling feature uses data shifted **≥ 48 steps**. Weather uses actuals as a stand-in for a weather forecast (documented assumption) |

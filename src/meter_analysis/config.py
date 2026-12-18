@@ -14,7 +14,9 @@ REPORTS_DIR = ROOT / "reports"
 
 # Source data
 KAGGLE_DATASET = "jeanmidev/smart-meters-in-london"
-BLOCKS = [0, 1, 2, 3, 4]
+# Blocks are sorted by ACORN group (Affluent 0-43, Comfortable 43-74, Adversity 74-110);
+# pick two per group for a representative sample (~300 households).
+BLOCKS = [5, 25, 50, 65, 85, 100]
 MIN_COVERAGE = 0.80  # drop households with fewer non-missing readings over their active span
 
 # Time series
