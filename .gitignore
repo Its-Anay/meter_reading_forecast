@@ -4,10 +4,10 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .ipynb_checkpoints/
-data/
-mlruns/
-mlartifacts/
-mlflow.db
+/data/
+/mlruns/
+/mlartifacts/
+/mlflow.db
 .env
 kaggle.json
-reports/
+/reports/

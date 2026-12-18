@@ -126,7 +126,7 @@ uv run python -m meter_analysis.forecast.train   # ~3 min on 16 cores
 uv run python -m meter_analysis.anomaly.train
 uv run mlflow ui --backend-store-uri sqlite:///mlflow.db   # http://localhost:5000
 uv run uvicorn meter_analysis.api.main:app
-uv run pytest                                    # 38 tests
+uv run pytest   # 38 tests; data/model-dependent ones skip until the steps above have run
 ```
 
 ## Project layout
